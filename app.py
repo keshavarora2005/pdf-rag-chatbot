@@ -29,7 +29,7 @@ def process_pdf(uploaded_file):
     
     loader = PyPDFLoader(tmp_path)
     docs = loader.load()
-    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, add_start_index=True)
+    text_splitter = RecursiveCharacterTextSplitter(chunk_size=2000, chunk_overlap=200, add_start_index=True)
     all_splits = text_splitter.split_documents(docs)
     os.unlink(tmp_path)  # Clean up temp file
     return all_splits
